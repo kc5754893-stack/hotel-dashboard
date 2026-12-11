@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Hotel Dashboard</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f4f6f9;
+padding:20px;
+}
+
+h1{
+text-align:center;
+}
+
+.dashboard{
+display:flex;
+gap:10px;
+margin-bottom:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+flex:1;
+border-radius:10px;
+text-align:center;
+box-shadow:0 0 5px gray;
+}
+
+.form{
+background:white;
+padding:20px;
+border-radius:10px;
+margin-bottom:20px;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin-top:5px;
+margin-bottom:10px;
+}
+
+button{
+padding:10px;
+background:#2196F3;
+color:white;
+border:none;
+cursor:pointer;
+width:100%;
+}
+
+.guest{
+background:white;
+padding:15px;
+margin-top:10px;
+border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🏨 Hotel Dashboard</h1>
+
+<div class="dashboard">
+
+<div class="card">
+<h2>25</h2>
+<p>Today's Check-Ins</p>
+</div>
+
+<div class="card">
+<h2>15</h2>
+<p>Today's Check-Outs</p>
+</div>
+
+<div class="card">
+<h2>¥285,000</h2>
+<p>Revenue</p>
+</div>
+
+</div>
+
+<div class="form">
+
+<h2>Guest Check In</h2>
+
+<input id="name" placeholder="Guest Name">
+
+<input id="email" placeholder="Email">
+
+<input id="phone" placeholder="Phone Number">
+
+<input id="passport" placeholder="Passport Number">
+
+<select id="room">
+<option>101</option>
+<option>102</option>
+<option>103</option>
+<option>104</option>
+</select>
+
+<input type="date" id="checkin">
+
+<input type="date" id="checkout">
+
+<button onclick="addGuest()">
+Check In Guest
+</button>
+
+</div>
+
+<div id="guests"></div>
+
+<script>
+
+function addGuest(){
+
+let name =
+document.getElementById('name').value;
+
+let email =
+document.getElementById('email').value;
+
+let phone =
+document.getElementById('phone').value;
+
+let passport =
+document.getElementById('passport').value;
+
+let room =
+document.getElementById('room').value;
+
+let checkin =
+document.getElementById('checkin').value;
+
+let checkout =
+document.getElementById('checkout').value;
+
+document.getElementById('guests').innerHTML +=
+
+`
+<div class="guest">
+
+<h3>${name}</h3>
+
+<p>📧 ${email}</p>
+
+<p>📱 ${phone}</p>
+
+<p>🛂 ${passport}</p>
+
+<p>🏨 Room ${room}</p>
+
+<p>📅 Check In: ${checkin}</p>
+
+<p>📅 Check Out: ${checkout}</p>
+
+</div>
+`;
+
+}
+</script>
+
+</body>
+</html>
